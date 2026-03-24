@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinsy GBF/BBF ang match for u? 💖</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+h2 {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    font-size: 1.8em;
+}
+
+.progress {
+    height: 8px;
+    background: #e0e0e0;
+    margin: 20px 0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 4px;
+}
+
+#counter {
+    color: #666;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+#question {
+    font-size: 1.3em;
+    margin-bottom: 25px;
+    color: #444;
+    line-height: 1.4;
+}
+
+.option {
+    background: linear-gradient(135deg, #f8f9ff, #e8ecff);
+    padding: 15px;
+    margin: 8px 0;
+    cursor: pointer;
+    border-radius: 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.option::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.5s;
+}
+
+.option:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+    border-color: #667eea;
+}
+
+.option:hover::before {
+    left: 100%;
+}
+
+.option.selected {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-color: #5a67d8;
+}
+
+#result {
+    padding: 20px;
+}
+
+#result h2 {
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 2em;
+    margin-bottom: 15px;
+}
+
+.match-desc {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+    border-left: 5px solid #667eea;
+}
+
+.gif-container {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 20px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    border: 3px solid rgba(255,255,255,0.5);
+}
+
+.gif-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.explanation {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+    text-align: left;
+    font-size: 0.95em;
+    line-height: 1.6;
+}
+
+.explanation h4 {
+    color: #667eea;
+    margin-top: 0;
+    font-size: 1.1em;
+}
+
+.btn-restart {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 500;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.btn-restart:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+@media (max-width: 480px) {
+    .container {
+        margin: 20px;
+        padding: 20px;
+    }
+    
+    h2 {
+        font-size: 1.5em;
+    }
+    
+    .gif-container {
+        width: 160px;
+        height: 160px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h2>GBF/BBF Emotional Match Quiz 💖</h2>
+    
+    <div class="progress">
+        <div class="bar" id="bar"></div>
+    </div>
+
+    <p id="counter"></p>
+    <h3 id="question"></h3>
+
+    <div id="options"></div>
+
+    <div id="result" style="display:none;">
+        <h2 id="matchName"></h2>
+        <div class="match-desc">
+            <div class="gif-container" id="matchGif"></div>
+            <p id="matchDesc"></p>
+        </div>
+        <div id="explanation"></div>
+        <button class="btn-restart" onclick="restartQuiz()">Take Quiz Again 💫</button>
+    </div>
+</div>
+
+<script>
+const characters = {
+    jezil: {
+        name: "Jezil", 
+        gif: "https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif",
+        desc: "nagtagpo ang ating landas.",
+        explanation: "You matched with Jezil because you value productivity, problem-solving, and making others laugh. Your responsible nature and intelligence resonate with his hardworking yet fun personality. His impulsiveness and straightforwardness create exciting, honest connection. Together, you'll build a relationship filled with meaningful achievements and spontaneous adventures."
+    },
+    jedy: {
+        name: "Jedy", 
+        gif: "https://media1.tenor.com/m/aC1zaxW9xIgAAAAC/regina-george.gif",
+        desc: "Hill, u fcking bitch. I trusted you with all my heart.... I trusted u AGAIN.",
+        explanation: "Jedy is your match because you cherish deep conversations, listening to others, and finding humor in life. His energy, intellectual curiosity, and bold nature complement your emotional depth perfectly. You'll have endless debates, laughter, and profound moments together."
+    },
+    carl: {
+        name: "Carl", 
+        gif: "https://up.gc-img.net/post_img/2019/12/nQSWqyFvGzfnHpl_CMCCv_80.gif",
+        desc: "murag gikan og quickie",
+        explanation: "Carl matches your outgoing nature and genuine spirit. You both thrive on challenges, value authenticity, and have high standards. His direct approach and Gen Z energy create a dynamic, no-nonsense relationship filled with adventure and real connection."
+    },
+    angel: {
+        name: "Angel", 
+        gif: "https://media.tenor.com/BOWGvAJkJyoAAAAM/funny-memes.gif",
+        desc: "guys ywa, gi suspended ako account",
+        explanation: "Angel connects with your artistic soul and caring heart. His spontaneity, charisma, and unique creativity match your artistic expression perfectly. You'll share warm, adventurous moments filled with emotional support and creative inspiration."
+    },
+    mae: {
+        name: "Mae", 
+        gif: "https://media1.tenor.com/m/LPpmSIxZXekAAAAC/cat-ai.gif",
+        desc: "halin:0",
+        explanation: "Mae matches your caring, cheerful nature and family values. You both find joy in making others happy and creating positive environments. Your relationship will be filled with warmth, laughter, and unwavering support for each other's dreams."
+    },
+    nicole: {
+        name: "Nicole", 
+        gif: "https://gifdb.com/images/high/dancing-bocchi-the-rock-funny-anime-m2teuyomz262nifb.gif",
+        desc: "Got mogged by me",
+        explanation: "Nicole resonates with your independence and nurturing qualities. You both value emotional intelligence and helping others while maintaining your individuality. This creates a balanced partnership where you support each other's growth."
+    },
+    jasfer: {
+        name: "Jasfer", 
+        gif: "https://gifdb.com/images/high/kermit-the-frog-meme-the-muppets-dancing-qkt126j76uuwra3p.gif",
+        desc: "(Dayuha, J.,2025)",
+        explanation: "Jasfer matches your love for gaming, alone time, and low-pressure environments. His quiet, observant nature and need for personal space perfectly complement yours. Your relationship will thrive on comfortable silences, gaming marathons, and mutual understanding."
+    },
+    tristan: {
+        name: "Tristan", 
+        gif: "https://media.tenor.com/A9Jk_NsvHbQAAAAM/funny-memes.gif",
+        desc: "hi",
+        explanation: "Tristan connects with your strong opinions, love for deep talks, and introspective nature. His friendliness and spontaneous energy balance your depth perfectly. This match promises profound conversations, mutual respect, and exciting moments."
+    },
+    akira: {
+        name: "Akira", 
+        gif: "https://media1.tenor.com/m/NVP2kRD7CHsAAAAC/dancing-dog.gif",
+        desc: "Godbless to your mentality, senator Robin. Think again....",
+        explanation: "Akira is your perfect match because you both value deep, meaningful connections and understanding others' feelings. His intuitive nature, loyalty to close people, and ability to see good in everyone create a safe, supportive space. You'll have profound conversations and unwavering support through life's ups and downs."
+    },
+    hillary: {
+        name: "Hillary 🌫️💀🦇(2022-2025)", 
+        gif: "https://media.tenor.com/3wcnxz8ilQAAAAAM/cursed-cursed-images.gif",
+        desc: "hala",
+        explanation: "Hillary matches your love for intellectual discussions and high standards. Her perfectionism and controlling nature complement your structured thinking. You'll challenge each other intellectually while building something truly meaningful together."
+    }
+};
+
+const questions = [
+    "I love being productive and achieving goals",
+    "I enjoy physical activities and staying active",
+    "I naturally make people laugh",
+    "I prefer solving problems on my own",
+    "I love listening to my friends' problems",
+    "I get easily distracted from tasks",
+    "I find joy in creating art or music",
+    "I deeply care about others' feelings",
+    "I love cooking for myself and others",
+    "I enjoy spending time alone",
+    "I tend to panic in stressful situations",
+    "I have strong, well-defined opinions",
+    "I often procrastinate on important tasks",
+    "I love playing video games",
+    "I take my responsibilities seriously",
+    "Making people happy is important to me",
+    "I consider myself intelligent and analytical",
+    "I can be serious when needed but also fun",
+    "I crave deep, meaningful conversations",
+    "I love facing challenges head-on",
+    "I value my independence highly",
+    "I enjoy being the center of attention",
+    "Family means everything to me",
+    "I'm comfortable with technology",
+    "Humor is a big part of who I am",
+    "I tend to overthink situations",
+    "Loyalty is non-negotiable for me",
+    "I'm naturally creative",
+    "I strive for balance in my life",
+    "Helping others brings me joy",
+    "I have big dreams and ambitions",
+    "I enjoy planning and organizing things",
+    "I see the good in most people"
+];
+
+const traitMapping = {
+    jezil: [0,3,14,17,29],           
+    jedy: [2,4,18,24,25],            
+    carl: [1,19,16,12],              
+    angel: [6,7,27,15],              
+    mae: [15,21,26,28],              
+    nicole: [8,20,29,30],            
+    jasfer: [5,9,10,13,23],          
+    tristan: [11,18,21,25],          
+    akira: [4,8,26,30,31,28],        
+    hillary: [12,17,18,31]           
+};
+
+let index = 0;
+let scores = {};
+
+function loadQuestion() {
+    if (index >= questions.length) {
+        showResult();
+        return;
+    }
+
+    document.getElementById("question").innerText = questions[index];
+    document.getElementById("counter").innerText = 
+        `Question ${index + 1} of ${questions.length}`;
+
+    let percent = (index / questions.length) * 100;
+    document.getElementById("bar").style.width = percent + "%";
+
+    let optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    ["💖 Strongly Agree", "🤔 Neutral", "❌ Disagree"].forEach((text, i) => {
+        let btn = document.createElement("div");
+        btn.className = "option";
+        btn.innerHTML = `<span>${text}</span>`;
+        btn.onclick = () => answer(i);
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function answer(choice) {
+    document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+    event.target.classList.add('selected');
+    
+    let value = choice == 0 ? 2 : choice == 1 ? 1 : 0;
+    
+    for (let char in traitMapping) {
+        if (traitMapping[char].includes(index)) {
+            let charQuestions = traitMapping[char].length;
+            let weight = 6 / charQuestions;
+            scores[char] = (scores[char] || 0) + (value * weight);
+        }
+    }
+
+    setTimeout(() => {
+        index++;
+        loadQuestion();
+    }, 200);
+}
+
+function showResult() {
+    document.getElementById("question").style.display = "none";
+    document.getElementById("options").style.display = "none";
+    document.getElementById("counter").style.display = "none";
+    document.getElementById("bar").style.width = "100%";
+
+    let sortedScores = Object.entries(scores)
+        .sort(([,a], [,b]) => b - a)
+        .map(([key]) => key);
+    
+    let best = sortedScores[0];
+    
+    if (Math.abs(scores[sortedScores[0]] - scores[sortedScores[1]]) < 1.5) {
+        best = Object.keys(scores).reduce((a, b) => 
+            scores[a] > scores[b] || 
+            (Math.abs(scores[a] - scores[b]) < 0.5 && traitMapping[a].length > traitMapping[b].length) 
+            ? a : b
+        );
+    }
+    
+    let result = characters[best];
+
+    document.getElementById("matchName").innerText = `Your Perfect Match: ${result.name} 💕`;
+    document.getElementById("matchGif").innerHTML = `<img src="${result.gif}" alt="${result.name}">`;
+    document.getElementById("matchDesc").innerHTML = result.desc;
+    document.getElementById("explanation").innerHTML = 
+        `<div class="explanation">
+            <h4>💭 Why You're Perfect Together:</h4>
+            <p>${result.explanation}</p>
+        </div>`;
+
+    document.getElementById("result").style.display = "block";
+}
+
+function restartQuiz() {
+    index = 0;
+    scores = {};
+    document.getElementById("result").style.display = "none";
+    document.getElementById("question").style.display = "block";
+    document.getElementById("options").style.display = "block";
+    document.getElementById("counter").style.display = "block";
+    document.getElementById("bar").style.width = "0%";
+    loadQuestion();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
